@@ -72,7 +72,7 @@ dialog{padding:0;border:0;background:transparent;max-width:none;max-height:none}
 :root{color-scheme:light;--bg:#f4f7fa;--card:#fff;--text:#243b53;--muted:#627d98;--line:#d9e2ec;--field:#fff;--soft:#eef2f5}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111820;--card:#1c2732;--text:#e7edf4;--muted:#a5b4c3;--line:#354453;--field:#17212b;--soft:#273442}
 @media(prefers-color-scheme:dark){:root[data-theme="system"]{color-scheme:dark;--bg:#111820;--card:#1c2732;--text:#e7edf4;--muted:#a5b4c3;--line:#354453;--field:#17212b;--soft:#273442}}
-body{background:var(--bg);color:var(--text)}.card,.stat,.statblock,.listwrap,.empty,.case,.tabs{background:var(--card);color:var(--text);border-color:var(--line)}.tabs{background:var(--card)}.tabs button{color:var(--muted)}.tabs button.active{background:var(--soft);color:var(--text)}input,select,textarea{background:var(--field);color:var(--text);border-color:var(--line)}.secondary,.viewtoggle button{background:var(--soft);color:var(--text)}.meta,.chartlabel,.chartvalue{color:var(--muted)}.topbar{background:#102a43;color:#fff}.brand img{display:block;width:min(190px,54vw);height:48px;object-fit:contain;object-position:left center}.brand p{margin-top:4px}.category-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.category-row:last-child{border-bottom:0}.category-row button{padding:6px 10px}.case.done{background:color-mix(in srgb,var(--green) 9%,var(--card))}.case.wait{background:var(--soft)}.innercard,.detailitem,.listtable th{background:var(--soft);color:var(--text)}.charttrack,.bar{background:var(--soft)}
+body{background:var(--bg);color:var(--text)}.card,.stat,.statblock,.listwrap,.empty,.case,.tabs{background:var(--card);color:var(--text);border-color:var(--line)}.tabs{background:var(--card)}.tabs button{color:var(--muted)}.tabs button.active{background:var(--bg);color:var(--text)}input,select,textarea{background:var(--field);color:var(--text);border-color:var(--line)}.secondary,.viewtoggle button{background:var(--soft);color:var(--text)}.meta,.chartlabel,.chartvalue{color:var(--muted)}.topbar{background:#102a43;color:#fff}.brand img{display:block;width:min(190px,54vw);height:48px;object-fit:contain;object-position:left center}.brand p{margin-top:4px}.category-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.category-row:last-child{border-bottom:0}.category-row button{padding:6px 10px}.case.done{background:color-mix(in srgb,var(--green) 9%,var(--card))}.case.wait{background:var(--soft)}.innercard,.detailitem,.listtable th{background:var(--soft);color:var(--text)}.charttrack,.bar{background:var(--soft)}
 
 /* V5.6.19-beta — contraste real del tema oscuro, logo más legible e indicador de reingreso en dos líneas. */
 .brand img{width:min(225px,62vw);height:66px;object-fit:contain;object-position:center center;transform-origin:left center;will-change:opacity,transform}
@@ -570,3 +570,164 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* V6.0.52beta — top e inset se expresan en CSS px; 164px duplicaba visualmente la altura de la cabecera en móvil. */
 /* V6.0.53beta — menú pegado a la barra superior y primer elemento visible sin margen interior adicional. */
+
+/* V6.0.72beta — historial de pagos por ticket y estado pendiente de pago. */
+.case.pending-payment{border-color:#d97706;background:#fff7ed}.case.pending-payment .badge{background:#ffedd5;color:#9a3412}.payment-history{border-left:4px solid #3d82b8}.payment-history-head,.payment-entry-main,.payment-balance-panel{display:flex;justify-content:space-between;align-items:center;gap:12px}.payment-entry-list{display:grid;gap:9px;margin-top:12px}.payment-entry{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}.payment-entry-main small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.payment-entry-amount{text-align:right;white-space:nowrap}.payment-entry-amount small{font-weight:700}.payment-entry .actions{margin-top:8px}.payment-audit{font-size:12px;color:var(--muted);margin-top:7px}.payment-audit ul{margin:6px 0 0;padding-left:20px}.payment-annulled{opacity:.72;border-style:dashed}.payment-balance-due{color:#b45309}.payment-balance-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);margin-bottom:14px}.payment-balance-panel small{display:block;color:var(--muted);font-size:11px}.payment-balance-panel b{display:block;margin-top:3px;font-variant-numeric:tabular-nums}.payment-economy-row .econ-ticket-id{overflow-wrap:anywhere}.payment-economy-row.payment-annulled{opacity:.7}@media(max-width:560px){.payment-balance-panel{grid-template-columns:1fr 1fr}.payment-entry-main{align-items:flex-start}.payment-history-head{align-items:flex-start}}
+
+/* V6.0.74beta — resumen de pagos integrado en la tarjeta económica clásica. */
+.econ-payment-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 2px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.econ-payment-summary>div{display:flex;flex-direction:column;gap:5px;min-width:0}.econ-payment-summary b{overflow-wrap:anywhere}
+@media(max-width:560px){.econ-payment-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.econ-payment-summary>div:last-child{grid-column:1/-1}}
+
+/* Ayuda contextual compacta. */
+.info-help{position:relative;display:inline-block;vertical-align:middle;margin:4px 0}
+.info-help>summary{list-style:none;display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted);background:var(--surface,transparent)}
+.info-help>summary::-webkit-details-marker{display:none}
+.info-help[open]>summary{color:var(--text);border-color:var(--accent)}
+.info-help>span{position:absolute;z-index:30;left:0;top:calc(100% + 6px);width:min(260px,75vw);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);box-shadow:0 8px 24px #0003;font-size:12px;line-height:1.45}
+
+.economy-date-range{margin-top:10px}.economy-filter-grid{margin-top:10px}.economy-tools .field-help{margin:6px 0 0}
+
+/* Histórico: búsqueda única y selectores múltiples compactos. */
+.history-search-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto) auto;gap:10px;align-items:start}
+.history-multi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.history-date-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.history-multi{position:relative;border:1px solid #bcccdc;border-radius:9px;background:white;color:#243b53;min-width:0}
+.history-multi summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:13px;font-weight:600}
+.history-multi summary::-webkit-details-marker{display:none}
+.history-multi summary:after{content:"⌄";float:right}
+.history-multi[open] summary{border-bottom:1px solid #d9e2ec}
+.history-multi-options{max-height:220px;overflow:auto;padding:8px 10px}
+.history-check-option{display:flex!important;align-items:center;gap:8px;font-weight:400!important;font-size:13px!important;margin:0!important;padding:5px 0}
+.history-check-option input{width:16px;height:16px;margin:0;flex:0 0 auto}
+.history-search-select .history-multi-options{position:absolute;z-index:20;top:100%;left:0;right:0;background:white;border:1px solid #bcccdc;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+@media(max-width:700px){.history-search-row{grid-template-columns:minmax(0,1fr) auto}.history-search-select{grid-column:1}.history-search-row #filterBtn{grid-column:2;grid-row:1/3}.history-multi-grid{grid-template-columns:1fr}.history-date-tools{grid-template-columns:1fr}}
+
+/* Alineación de casillas en los filtros del Histórico */
+.history-check-option{display:flex!important;align-items:center!important;gap:8px;line-height:1.35;padding:5px 0}
+.history-check-option input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;width:16px!important;height:16px!important;min-width:16px;max-width:16px;padding:0!important;margin:0!important;flex:0 0 16px;align-self:center;vertical-align:middle}
+
+/* Las casillas de filtros siguen el color de acento de la paleta activa */
+.history-check-option input[type="checkbox"]{accent-color:var(--accent);}
+
+/* Los selectores múltiples del Histórico usan la paleta activa, también en modo oscuro */
+.history-multi{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+.history-multi summary{color:var(--text)!important}
+.history-multi[open] summary{border-bottom-color:var(--line)!important}
+.history-multi-options{background:var(--card)!important;color:var(--text)!important}
+.history-search-select .history-multi-options{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+.history-check-option{color:var(--text)!important}
+.history-check-option input[type="checkbox"]{appearance:none;-webkit-appearance:none;background:var(--surface)!important;border:1px solid var(--muted)!important;border-radius:4px;accent-color:var(--accent);cursor:pointer}
+.history-check-option input[type="checkbox"]:checked{background-color:var(--accent)!important;border-color:var(--accent)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:12px 12px!important}
+
+
+/* V6.0.80beta — coherencia del modo claro y variables compartidas por componentes heredados. */
+:root[data-theme="light"],:root[data-theme="system"]{
+  --soft:var(--surface);--border:var(--line);--border-color:var(--line);
+  --surface-2:var(--surface);--surface-hover:var(--surface);
+}
+:root[data-theme="light"] .chartvalue,
+:root[data-theme="light"] .chartcard h3,
+:root[data-theme="light"] .chartlabel,
+:root[data-theme="light"] .ratebar strong,
+:root[data-theme="light"] .econnumbers b{color:var(--text)}
+:root[data-theme="light"] .chartvalue span,
+:root[data-theme="light"] .sortlabel,
+:root[data-theme="light"] .statsfilterlabel,
+:root[data-theme="light"] .movement-notes{color:var(--muted)}
+:root[data-theme="light"] .charttrack,
+:root[data-theme="light"] .bar{background:var(--surface)}
+:root[data-theme="light"] .econcase,
+:root[data-theme="light"] .movement,
+:root[data-theme="light"] .movement-row,
+:root[data-theme="light"] .econ-source,
+:root[data-theme="light"] .innercard,
+:root[data-theme="light"] .detailitem{background:var(--card);color:var(--text);border-color:var(--line)}
+:root[data-theme="light"] .econ-source span,
+:root[data-theme="light"] .detailitem small{color:var(--muted)}
+:root[data-theme="light"] .econ-detail input[readonly]{background:var(--surface);color:var(--text)}
+:root[data-theme="light"] .client-suggestion-panel{background:var(--card);border-color:var(--line);color:var(--text);box-shadow:0 12px 30px rgba(16,42,67,.16)}
+:root[data-theme="light"] .client-suggestion-head{background:var(--card);color:var(--muted);border-bottom-color:var(--line)}
+:root[data-theme="light"] .client-suggestion-option span{color:var(--muted)}
+:root[data-theme="light"] .client-suggestion-option+.client-suggestion-option{border-top-color:var(--line)}
+:root[data-theme="light"] .client-suggestion-close{background:var(--surface);border-color:var(--line);color:var(--text)}
+:root[data-theme="light"] .client-suggestion-option:active,
+:root[data-theme="light"] .client-suggestion-option:focus-visible{background:var(--selected);outline-color:var(--accent)}
+:root[data-theme="light"] .sync-diff-head{background:var(--surface);color:var(--text)}
+:root[data-theme="light"] .sync-diff,
+:root[data-theme="light"] .sync-diff-row{border-color:var(--line)}
+
+/* El modo Sistema conserva el aspecto claro cuando Android está en modo claro. */
+@media(prefers-color-scheme:light){
+  :root[data-theme="system"] .case.done{background:color-mix(in srgb,var(--green) 9%,var(--card))}
+  :root[data-theme="system"] .case.done .badge{background:#cdebd0!important;color:#174d22!important}
+  :root[data-theme="system"] .case.returned .badge,
+  :root[data-theme="system"] .case.cancelled .badge{background:#f8cfd2!important;color:#861b24!important}
+  :root[data-theme="system"] .case.confirm .badge{background:#cfeaf9!important;color:#124d70!important}
+  :root[data-theme="system"] .case.ready .badge{background:#ffe9a6!important;color:#694400!important}
+  :root[data-theme="system"] .case.derived .badge{background:#ffd8b5!important;color:#713300!important}
+  :root[data-theme="system"] .case.wait .badge{background:#dfe4e9!important;color:#293746!important}
+  :root[data-theme="system"] .meta,
+  :root[data-theme="system"] .muted,
+  :root[data-theme="system"] .field-help,
+  :root[data-theme="system"] .money-equivalent{color:var(--muted)}
+  :root[data-theme="system"] .close{background:var(--soft)!important;color:var(--text)!important;border-color:var(--line)!important}
+  :root[data-theme="system"] .listtable th{background:var(--surface);color:var(--text)}
+  :root[data-theme="system"] .listwrap .listtable tbody tr.rowdone{background:#e7f5e8;color:#245b2a}
+  :root[data-theme="system"] .listwrap .listtable tbody tr.rowreturned,
+  :root[data-theme="system"] .listwrap .listtable tbody tr.rowcancelled{background:#fde8e8;color:#8f1c1c}
+  :root[data-theme="system"] .listwrap .listtable tbody tr.rowconfirm{background:#e6f3fb;color:#155e8c}
+  :root[data-theme="system"] .listwrap .listtable tbody tr.rowready{background:#fff4cf;color:#805500}
+  :root[data-theme="system"] .listwrap .listtable tbody tr.rowderived{background:#fff0e3;color:#91420a}
+  :root[data-theme="system"] .listwrap .listtable tbody tr.rowwait{background:#f4f7fa;color:#243b53}
+  :root[data-theme="system"] .listwrap .rowdone .badge{background:#ccebd0;color:#205b27}
+  :root[data-theme="system"] .listwrap .rowreturned .badge,
+  :root[data-theme="system"] .listwrap .rowcancelled .badge{background:#f7caca;color:#8f1c1c}
+  :root[data-theme="system"] .listwrap .rowconfirm .badge{background:#cce8f7;color:#124e75}
+  :root[data-theme="system"] .listwrap .rowready .badge{background:#ffe7a3;color:#704900}
+  :root[data-theme="system"] .listwrap .rowderived .badge{background:#ffd9bd;color:#833b08}
+  :root[data-theme="system"] .listwrap .rowwait .badge{background:#e2e8ef;color:#334e68}
+  :root[data-theme="system"] .client-suggestion-panel{background:var(--card);border-color:var(--line);color:var(--text);box-shadow:0 12px 30px rgba(16,42,67,.16)}
+  :root[data-theme="system"] .client-suggestion-head{background:var(--card);color:var(--muted);border-bottom-color:var(--line)}
+  :root[data-theme="system"] .client-suggestion-option span{color:var(--muted)}
+  :root[data-theme="system"] .client-suggestion-option+.client-suggestion-option{border-top-color:var(--line)}
+  :root[data-theme="system"] .client-suggestion-close{background:var(--surface);border-color:var(--line);color:var(--text)}
+  :root[data-theme="system"] .client-suggestion-option:active,
+  :root[data-theme="system"] .client-suggestion-option:focus-visible{background:var(--selected);outline-color:var(--accent)}
+}
+
+
+/* V6.0.80beta — acabado claro de navegación y cabecera. */
+:root[data-theme="light"] .topbar,
+:root[data-theme="light"] .topbar-tools{background:var(--nav)!important;color:var(--text)!important}
+:root[data-theme="light"] .brand-home-button,
+:root[data-theme="light"] .brand-home-button .brand-version,
+:root[data-theme="light"] .sidebar-app-name,
+:root[data-theme="light"] .account-identity-status{color:var(--text)!important}
+:root[data-theme="light"] .menu-toggle span{background:var(--text)!important}
+:root[data-theme="light"] .icon-action,
+:root[data-theme="light"] .sync-status{color:var(--text)!important;background:var(--surface)!important;border-color:var(--line)!important}
+:root[data-theme="light"] .sync-status[data-sync-state="success"]{color:#187a45!important;background:#e7f5ec!important}
+:root[data-theme="light"] .sync-status[data-sync-state="conflict"]{color:#a51f2b!important;background:#fdebed!important}
+:root[data-theme="light"] .sync-status[data-sync-state="error"]{color:#92520a!important;background:#fff3df!important}
+:root[data-theme="light"] .sync-status-dot{box-shadow:0 0 0 2px var(--surface)!important}
+:root[data-theme="light"] .app-sidebar{background:var(--card)!important;color:var(--text)!important;border-right:1px solid var(--line);box-shadow:8px 0 26px rgba(16,42,67,.12)}
+:root[data-theme="light"] .sidebar-heading{border-bottom-color:var(--line)!important;color:var(--text)!important}
+:root[data-theme="light"] .sidebar-heading small,
+:root[data-theme="light"] .sidebar-footer{color:var(--muted)!important}
+:root[data-theme="light"] .sidebar-link{color:var(--text)!important}
+:root[data-theme="light"] .sidebar-link:hover{background:var(--surface)!important}
+:root[data-theme="light"] .sidebar-link.active{background:var(--selected)!important;color:var(--text)!important;box-shadow:inset 3px 0 var(--accent)!important}
+:root[data-theme="light"] .sidebar-footer{border-top-color:var(--line)!important}
+:root[data-theme="light"] .sidebar-backdrop{background:rgba(16,42,67,.22)!important}
+:root[data-theme="light"] .tabs{background:var(--card)!important}
+:root[data-theme="light"] .tabs button{color:var(--muted)!important}
+:root[data-theme="light"] .tabs button.active{background:var(--selected)!important;color:var(--text)!important}
+
+/* Componentes que antes pintaban texto claro sobre superficies blancas. */
+:root[data-theme="light"] .brand-home-button *,
+:root[data-theme="light"] .topbar h1,
+:root[data-theme="light"] .topbar p{color:var(--text)!important}
+:root[data-theme="light"] .topbar p{opacity:.8}
+:root[data-theme="light"] .topbar .icon-action svg,
+:root[data-theme="light"] .topbar .sync-status svg{color:currentColor!important}
