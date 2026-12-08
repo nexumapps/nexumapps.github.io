@@ -1,3 +1,10 @@
+## V6.1.0 — publicación estable
+- Publica en Main las funciones validadas en Sandbox hasta V6.0.80beta.
+- Incorpora el historial de pagos integrado en los tickets, los estados financieros y la vista agrupada de Contabilidad.
+- Incluye filtros de Contabilidad e Histórico, búsqueda por cualquier dato y filtros múltiples.
+- Consolida las correcciones de sincronización, edición, garantías, paletas y modo claro validadas en Sandbox.
+- Mantiene la trazabilidad de pagos y las reglas de identidad de cada taller.
+
 ## V6.0.16 — estabilidad de edición, garantías y reingresos
 - Publica como versión estable los cambios probados en Sandbox hasta V6.0.68beta.
 - Añade «Cancelar» a la edición del Histórico para descartar el borrador sin modificar el ticket original.
