@@ -1,3 +1,7 @@
+## V6.2.0 — corrección de fecha del pago inicial
+- El pago inicial toma la Fecha de salida del ticket cuando está informada, en lugar de usar la fecha actual.
+- Si el ticket no tiene Fecha de salida, el pago inicial conserva la fecha actual.
+
 ## V6.1.0 — publicación estable
 - Publica en Main las funciones validadas en Sandbox hasta V6.0.80beta.
 - Incorpora el historial de pagos integrado en los tickets, los estados financieros y la vista agrupada de Contabilidad.
